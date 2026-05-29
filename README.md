@@ -1,4 +1,4 @@
-# GitHub Assessment: Business Analyst + Developer Role
+# ADFinance Assessment: Business Analyst + Developer Role
 
 ## Candidate Assessment Overview
 
@@ -31,7 +31,7 @@ They are expected to:
 
 ## Expected GitHub Submission
 
-The candidate should create a GitHub repository and push the completed work to the `main` branch.
+The candidate should push the completed work to the `main` branch.
 
 The repository should include:
 
@@ -395,9 +395,9 @@ Watch for the following issues during review:
 ```text
 Hi Yvan,
 
-As the next step in our process, we would like you to complete a GitHub-based assessment.
+As the next step in our process, we would like you to complete a  assessment.
 
-Please create a public or private GitHub repository and push your work to the main branch. The goal is to assess your Business Analyst skills, development ability, architecture thinking, documentation quality, testing discipline, and how you use AI tools responsibly.
+Please push your work to the main branch. The goal is to assess your Business Analyst skills, development ability, architecture thinking, documentation quality, testing discipline, and how you use AI tools responsibly.
 
 Assessment:
 Build a small data-driven business application. The system should allow ingestion of sample business data, validate it, process it, and expose useful outputs through an API or simple dashboard.
@@ -426,7 +426,7 @@ Please include an AI_USAGE.md file explaining:
 
 You may use Python, JavaScript, or another stack you are comfortable with. We prefer clean structure, clear reasoning, and working functionality over unnecessary complexity.
 
-Please complete the assessment within 3 to 5 days and share the GitHub repository link when ready.
+Please complete the assessment within 3 to 5 days and push your code on GitHub repository link when ready.
 
 Best regards,
 ADFINANCE Hiring Team
