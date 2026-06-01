@@ -1,0 +1,57 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.python-version
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Packages
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE/editor
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+.env.*
+
+# SQLite local database
+app.db
+
+# Python bytecode
+*.pyc
+*.pyo
+*.pyd
+
+# JetBrains
+*.iml
+
+# Temporary files
+*.swp
+*~
