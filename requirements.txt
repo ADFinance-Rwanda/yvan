@@ -1,0 +1,9 @@
+fastapi==0.111.1
+uvicorn[standard]==0.23.2
+SQLAlchemy==2.0.32
+pydantic==2.8.0
+python-multipart>=0.0.7,<1.0
+cryptography==41.0.4
+python-dotenv==1.0.0
+pytest==8.4.2
+requests==2.31.0

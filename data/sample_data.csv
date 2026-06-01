@@ -1,0 +1,4 @@
+client_id,client_name,national_id,loan_account,loan_type,disbursed_amount,repayment_amount,due_date,status,branch,loan_officer
+C001,John Doe,1234567890123456,LA001,Personal,500000,250000,2025-12-31,Active,Branch A,Officer A
+C002,Jane Doe,1234567890123457,LA002,SME,750000,375000,2025-10-15,Pending,Branch B,Officer B
+C003,Bob Smith,1234567890123458,LA003,Mortgage,1200000,600000,2025-11-30,Defaulted,Branch C,Officer C

@@ -1,507 +1,368 @@
-# ADFinance Assessment: Business Analyst + Developer Role
+# ADFINANCE Data Ingestion API
 
-## Candidate Assessment Overview
+This repository contains the backend prototype for ADFINANCE data ingestion, validation, and reporting. It is built with FastAPI, SQLAlchemy, and SQLite.
 
-This assessment is designed to evaluate the candidate's ability to work across both **Business Analyst** and **Developer** responsibilities.
+## What this project does
 
-The goal is to assess how the candidate understands business requirements, designs a practical solution, writes clean and maintainable code, documents decisions, tests their work, and uses AI tools responsibly.
+- Accepts CSV or JSON loan upload files
+- Validates required fields, numeric values, dates, and duplicate loan accounts
+- Processes loan batches and creates/upserts loan records
+- Encrypts national IDs in storage and masks them in responses
+- Tracks validation errors, batch summaries, and record changelog history
+- Exposes endpoints for summaries, records, validation logs, risk reports, mapping, and exports
 
-The candidate should complete the assessment in a GitHub repository and push all work to the `main` branch.
+## Setup and run locally
 
----
-
-## Assessment Scenario
-
-ADFINANCE wants to build a small internal data-driven application that can ingest business or customer data, validate it, process it, and provide useful outputs for decision-making.
-
-The candidate should act as both a **Business Analyst** and a **Developer**.
-
-They are expected to:
-
-- Understand the business problem
-- Define requirements
-- Create user stories
-- Design a data model and process flow
-- Build a working prototype
-- Write tests
-- Document setup and usage
-- Explain how AI was used during the assignment
-
----
-
-## Expected GitHub Submission
-
-The candidate should push the completed work to the `main` branch.
-
-The repository should include:
-
-1. Business analysis documentation
-2. Functional and non-functional requirements
-3. User stories
-4. Data model
-5. Architecture or process flow
-6. Working backend or full-stack prototype
-7. Sample data
-8. Tests
-9. Clear setup instructions
-10. AI usage documentation
-
----
-
-## Recommended Project Structure
-
-```text
-assessment-project/
-├── README.md
-├── docker-compose.yml
-├── requirements.txt / package.json
-├── app/
-│   ├── main.py
-│   ├── models.py
-│   ├── database.py
-│   ├── services/
-│   └── routes/
-├── tests/
-│   └── test_validation.py
-├── data/
-│   └── sample_data.csv
-├── docs/
-│   ├── problem_statement.md
-│   ├── requirements.md
-│   ├── user_stories.md
-│   ├── process_flow.md
-│   ├── data_model.md
-│   ├── architecture.md
-│   └── AI_USAGE.md
-└── .github/
-    └── workflows/
-        └── ci.yml
-```
-
-The structure does not need to be exactly the same, but the repository should be clear, organized, and easy to review.
-
----
-
-## Functional Requirements
-
-The application should include the following minimum functionality:
-
-### 1. Data Ingestion
-
-The system should allow sample business data to be uploaded or ingested.
-
-The data can be provided as:
-
-- CSV
-- JSON
-- Seed data
-- API input
-
-### 2. Data Validation
-
-The system should validate the input data and identify common issues such as:
-
-- Missing required fields
-- Invalid values
-- Duplicate records
-- Incorrect data types
-- Empty records
-
-### 3. Data Processing
-
-The system should process the data and generate useful business insights.
-
-Examples include:
-
-- Total number of records
-- Total transaction value
-- Average transaction value
-- High-risk records
-- Missing data summary
-- Records grouped by status, category, customer, or region
-
-### 4. API or Dashboard Output
-
-The candidate should expose useful outputs through an API or simple dashboard.
-
-Example API endpoints:
-
-```text
-POST /upload
-GET /records
-GET /summary
-GET /risk-report
-```
-
-A simple dashboard using React, Streamlit, or another tool is optional but encouraged.
-
-### 5. Error Handling
-
-The application should provide clear error messages when something goes wrong.
-
-Examples:
-
-- Invalid file format
-- Missing required fields
-- Empty dataset
-- Duplicate upload
-- Server-side validation error
-
-### 6. Tests
-
-The candidate should include automated tests for the most important logic.
-
-At minimum, tests should cover:
-
-- Data validation
-- Summary calculation
-- API endpoint behavior
-- Error handling
-
----
-
-## Business Analysis Deliverables
-
-The candidate should include a `/docs` folder with the following documents.
-
-### 1. Problem Statement
-
-The problem statement should explain:
-
-- What problem is being solved
-- Who the users are
-- Why the solution is valuable
-- What business outcome is expected
-
-### 2. User Stories
-
-The candidate should write user stories from the perspective of business users.
-
-Example:
-
-```text
-As an operations manager, I want to upload transaction data so that I can identify trends, errors, and high-risk records.
-```
-
-Each user story should include acceptance criteria where possible.
-
-### 3. Functional Requirements
-
-The candidate should document what the system must do.
-
-Examples:
-
-- The system must allow data ingestion.
-- The system must validate required fields.
-- The system must generate a summary report.
-- The system must expose the processed data through an API or dashboard.
-
-### 4. Non-Functional Requirements
-
-The candidate should document quality and operational expectations.
-
-Examples:
-
-- Security
-- Data privacy
-- Performance
-- Scalability
-- Maintainability
-- Logging and auditability
-- Reliability
-
-### 5. Process Flow
-
-The candidate should include a process flow diagram showing how data moves through the system.
-
-This can be created using:
-
-- Mermaid
-- draw.io
-- Markdown diagram
-- Image export
-
-Example flow:
-
-```text
-User uploads data
-      ↓
-System validates file
-      ↓
-Invalid records are rejected or flagged
-      ↓
-Valid records are processed
-      ↓
-Summary and risk report are generated
-      ↓
-User views results through API or dashboard
-```
-
-### 6. Data Model
-
-The candidate should define the key entities, fields, and relationships.
-
-Example entities:
-
-- Customer
-- Transaction
-- RiskScore
-- Report
-- UploadBatch
-
-### 7. Assumptions and Open Questions
-
-The candidate should document assumptions and questions they would ask stakeholders before production implementation.
-
-This is important for evaluating business analysis maturity.
-
----
-
-## Technical Requirements
-
-The candidate may choose their preferred technology stack.
-
-Recommended options:
-
-- Python with FastAPI
-- Node.js with Express
-- React for frontend, optional
-- Streamlit for dashboard, optional
-- SQLite or PostgreSQL for database
-- Docker, optional but encouraged
-
-The application should be simple enough to review but complete enough to demonstrate real skill.
-
----
-
-## AI Usage Requirement
-
-The candidate must include a file called:
-
-```text
-/docs/AI_USAGE.md
-```
-
-This file should clearly explain how AI tools were used during the assessment.
-
-The candidate should document:
-
-1. Which AI tools were used
-2. What prompts were used
-3. Which parts of the work AI helped with
-4. Which AI suggestions were accepted
-5. Which AI suggestions were rejected and why
-6. What was manually reviewed or changed
-7. How the candidate validated AI-generated output
-8. Risks of using AI in this project
-9. How they ensured the final work reflects their own understanding
-
-The goal is not to prevent AI usage. The goal is to assess whether the candidate uses AI responsibly, critically, and professionally.
-
----
-
-## README Requirements for Candidate Repository
-
-The candidate's own README should include:
-
-- Project overview
-- Business context
-- Features
-- Technology stack
-- Setup instructions
-- How to run the application
-- How to run tests
-- API documentation or dashboard instructions
-- Known limitations
-- Future improvements
-- AI usage summary
-
-The reviewer should be able to run the project without needing additional explanations.
-
-Example setup instructions:
+### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
-cd assessment-project
+git clone https://github.com/ADFinance-Rwanda/yvan.git
+cd yvan
+```
+
+### 2. Create a virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
-uvicorn app.main:app --reload
 ```
 
-Or, if Docker is used:
+### 4. Configure environment variables
+
+Copy the example file and update values if needed:
 
 ```bash
-git clone <repository-url>
-cd assessment-project
-docker compose up
+cp .env.example .env
 ```
 
----
+### 5. Start the API server
 
-## Evaluation Criteria
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
 
-The assessment should be scored out of 100 points.
+Open the API documentation at:
 
-| Area | Weight |
-|---|---:|
-| Business understanding and requirements | 20 |
-| User stories and process thinking | 10 |
-| Architecture and data model | 15 |
-| Code quality and project structure | 15 |
-| Working functionality | 15 |
-| Testing and validation | 10 |
-| Documentation quality | 10 |
-| Responsible AI usage | 5 |
-| **Total** | **100** |
+- `http://127.0.0.1:8000/docs`
 
----
+## Running tests
 
-## What Good Looks Like
+Execute the test suite:
 
-A strong submission should show:
+```bash
+pytest -q
+```
 
-- Clear business understanding
-- Good assumptions and stakeholder questions
-- Practical requirements
-- Clean project structure
-- Working functionality
-- Good API or dashboard design
-- Clear validation logic
-- Meaningful tests
-- Simple and useful documentation
-- Honest AI usage explanation
-- Good understanding of trade-offs and limitations
-
----
-
-## Red Flags
-
-Watch for the following issues during review:
-
-- No clear requirements or assumptions
-- Code works but business logic is weak
-- No tests
-- Poor README
-- Over-engineered solution with little business value
-- Vague or dishonest AI usage explanation
-- All commits done at once with no development trail
-- Candidate cannot explain their own code
-- Candidate cannot explain design decisions
-- Candidate cannot explain what AI generated versus what they changed
-
----
-
-## Suggested Instructions to Send to Candidate
+Expected output:
 
 ```text
-Hi Yvan,
-
-As the next step in our process, we would like you to complete a  assessment.
-
-Please push your work to the main branch. The goal is to assess your Business Analyst skills, development ability, architecture thinking, documentation quality, testing discipline, and how you use AI tools responsibly.
-
-Assessment:
-Build a small data-driven business application. The system should allow ingestion of sample business data, validate it, process it, and expose useful outputs through an API or simple dashboard.
-
-Please include:
-
-1. Business analysis documentation
-2. Functional and non-functional requirements
-3. User stories
-4. Data model
-5. Architecture or process flow
-6. Working backend or full-stack prototype
-7. Sample data
-8. Tests
-9. Clear setup instructions
-10. A document explaining how you used AI during the assignment
-
-Please include an AI_USAGE.md file explaining:
-
-- Which AI tools you used
-- What prompts you used
-- Which parts AI helped with
-- What you reviewed, changed, or rejected
-- How you validated the AI-generated output
-- Risks of using AI in this project
-
-You may use Python, JavaScript, or another stack you are comfortable with. We prefer clean structure, clear reasoning, and working functionality over unnecessary complexity.
-
-Please complete the assessment within 3 to 5 days and push your code on GitHub repository link when ready.
-
-Best regards,
-ADFINANCE Hiring Team
+........
+8 passed
 ```
 
----
+Also verify Python syntax:
 
-## Reviewer Checklist
+```bash
+python3 -m py_compile app/**/*.py
+```
 
-Use this checklist when reviewing the repository.
+## Docker support
 
-### Business Analysis
+Run the API with Docker Compose:
 
-- [ ] Problem statement is clear
-- [ ] Users are identified
-- [ ] Business value is explained
-- [ ] User stories are practical
-- [ ] Acceptance criteria are included
-- [ ] Functional requirements are complete
-- [ ] Non-functional requirements are included
-- [ ] Assumptions are documented
-- [ ] Open questions are thoughtful
+```bash
+docker compose up --build
+```
 
-### Architecture
+The application will be available at `http://localhost:8000`.
 
-- [ ] Architecture is easy to understand
-- [ ] Data flow is documented
-- [ ] Data model is clear
-- [ ] Integration points are explained
-- [ ] Trade-offs are documented
-- [ ] Design is not over-engineered
+## API dashboard screenshot
 
-### Development
+The Swagger UI is available at `/docs` when the server is running.
 
-- [ ] Application runs successfully
-- [ ] Setup instructions are clear
-- [ ] Code structure is clean
-- [ ] Main features work
-- [ ] Validation logic is implemented
-- [ ] Error handling is present
-- [ ] Tests are included
-- [ ] API or dashboard is usable
+![API Dashboard](/docs/images/API_Dashboard.png)
 
-### AI Usage
+## Default API keys and current auth scope
 
-- [ ] AI tools are disclosed
-- [ ] Prompts are documented
-- [ ] AI-generated work is reviewed
-- [ ] Candidate explains what was changed manually
-- [ ] Candidate identifies AI risks
-- [ ] Candidate validates AI output
+This assessment does not implement a full user management system. Instead, the app uses environment-configured API keys to simulate users and roles. This is intentional so that I can focus on ingestion, validation, mapping, and reporting behavior.
 
----
+The default keys are:
 
-## Follow-Up Interview Questions
+- `mfi_token` — simulates the MFI user role `mfi_user` for `mfi_1`
+- `manager_token` — simulates an ADFINANCE account manager role `account_manager` with broader access
+- `support_token` — simulates a support role `support_engineer` with read-only access
 
-After reviewing the assessment, ask the candidate questions such as:
+Use the header:
 
-1. What business problem were you solving?
-2. What assumptions did you make?
-3. What questions would you ask stakeholders before production release?
-4. Why did you choose this architecture?
-5. How would you scale this system?
-6. How would you secure sensitive customer data?
-7. What parts of the code are most important?
-8. What tests did you write and why?
-9. What did AI help you with?
-10. What AI suggestions did you reject?
-11. How did you validate the correctness of the AI-generated output?
-12. What would you improve if you had more time?
+```http
+Authorization: Bearer <token>
+```
 
----
+## Main API endpoints
 
-## Final Notes
+- `POST /upload` — upload batch file and start processing
+- `POST /upload/{batch_id}/resume` — resume interrupted upload
+- `POST /mappings` — save field mappings and continue processing
+- `GET /mappings/{mfi_id}` — fetch saved field mapping
+- `GET /summary` — list batch summaries
+- `GET /summary/{batch_id}` — fetch details for one batch
+- `GET /records` — view processed loan records
+- `GET /records/{batch_id}` — view records for a specific batch
+- `GET /validation-log/{batch_id}` — fetch validation errors for a batch
+- `GET /risk-report` — fetch flagged risk records
+- `GET /changelog/{loan_account}` — fetch change history for a loan account
+- `GET /export/rejected/{batch_id}` — download rejected rows CSV
 
-This assessment is intentionally designed to test both business and technical thinking.
+## Example onboarding flow
 
-A good candidate should not only build something that works, but should also explain why it was built that way, what trade-offs were made, what risks exist, and how the solution could evolve in a real business environment.
+### 1. Upload a file
+
+```bash
+curl -X POST http://127.0.0.1:8000/upload \
+  -H "Authorization: Bearer mfi_token" \
+  -F "mfi_id=mfi_1" \
+  -F "file=@data/sample_data.csv"
+```
+
+If the upload requires field mapping, the response will include:
+
+```json
+{
+  "batch_id": "<batch_id>",
+  "status": "pending_mapping",
+  "message": "Field mapping is required before processing can continue.",
+  "needs_mapping": true,
+  "columns": ["source_column_a", "source_column_b", "..."]
+}
+```
+
+### 2. Send field mapping
+
+```bash
+curl -X POST http://127.0.0.1:8000/mappings \
+  -H "Authorization: Bearer mfi_token" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "mfi_id": "mfi_1",
+    "batch_id": "<batch_id>",
+    "mapping": {
+      "source_client_id": "client_id",
+      "source_client_name": "client_name",
+      "source_nid": "national_id",
+      "source_loan_account": "loan_account",
+      "source_loan_type": "loan_type",
+      "source_disbursed": "disbursed_amount",
+      "source_repayment": "repayment_amount",
+      "source_due": "due_date",
+      "source_status": "status",
+      "source_branch": "branch",
+      "source_officer": "loan_officer"
+    }
+  }'
+```
+
+### 3. View results
+
+Fetch the batch summary:
+
+```bash
+curl -H "Authorization: Bearer mfi_token" http://127.0.0.1:8000/summary/<batch_id>
+```
+
+Fetch validation issues:
+
+```bash
+curl -H "Authorization: Bearer mfi_token" http://127.0.0.1:8000/validation-log/<batch_id>
+```
+
+Fetch processed loan records:
+
+```bash
+curl -H "Authorization: Bearer mfi_token" http://127.0.0.1:8000/records/<batch_id>
+```
+
+Fetch risk report:
+
+```bash
+curl -H "Authorization: Bearer mfi_token" http://127.0.0.1:8000/risk-report
+```
+
+## Sample API responses
+
+### GET /
+
+```json
+{"status":"ok","message":"ADFINANCE ingestion API is running"}
+```
+
+### POST /upload
+
+```json
+{
+  "batch_id": "3d0695ad-0dc3-4772-aba9-68e34a5163b6",
+  "status": "completed",
+  "message": "Batch processed",
+  "needs_mapping": false,
+  "columns": null,
+  "summary": {
+    "batch_id": "3d0695ad-0dc3-4772-aba9-68e34a5163b6",
+    "mfi_id": "mfi_1",
+    "filename": "sample_upload.csv",
+    "status": "completed",
+    "total_records": 1,
+    "inserted_count": 1,
+    "updated_count": 0,
+    "skipped_count": 0,
+    "invalid_count": 0,
+    "total_disbursed": 100000.0,
+    "avg_disbursed": 100000.0,
+    "status_breakdown": {"Active": 1},
+    "branch_breakdown": {"Branch X": 1},
+    "loan_type_breakdown": {"Personal": 1}
+  }
+}
+```
+
+### GET /summary
+
+```json
+[
+  {
+    "batch_id": "3d0695ad-0dc3-4772-aba9-68e34a5163b6",
+    "mfi_id": "mfi_1",
+    "filename": "sample_upload.csv",
+    "status": "completed",
+    "total_records": 1,
+    "inserted_count": 1,
+    "updated_count": 0,
+    "skipped_count": 0,
+    "invalid_count": 0,
+    "total_disbursed": 100000.0,
+    "avg_disbursed": 100000.0,
+    "status_breakdown": {"Active": 1},
+    "branch_breakdown": {"Branch X": 1},
+    "loan_type_breakdown": {"Personal": 1}
+  }
+]
+```
+
+### GET /summary/{batch_id}
+
+```json
+{
+  "batch_id": "3d0695ad-0dc3-4772-aba9-68e34a5163b6",
+  "mfi_id": "mfi_1",
+  "filename": "sample_upload.csv",
+  "status": "completed",
+  "total_records": 1,
+  "inserted_count": 1,
+  "updated_count": 0,
+  "skipped_count": 0,
+  "invalid_count": 0,
+  "total_disbursed": 100000.0,
+  "avg_disbursed": 100000.0,
+  "status_breakdown": {"Active": 1},
+  "branch_breakdown": {"Branch X": 1},
+  "loan_type_breakdown": {"Personal": 1}
+}
+```
+
+### GET /records
+
+```json
+{
+  "batch_id": "",
+  "records": [
+    {
+      "loan_account": "LA100",
+      "client_id": "C100",
+      "client_name": "Eve Sample",
+      "national_id": "************3456",
+      "loan_type": "Personal",
+      "disbursed_amount": 100000.0,
+      "repayment_amount": 50000.0,
+      "due_date": "2025-12-31",
+      "status": "Active",
+      "branch": "Branch X",
+      "loan_officer": "Officer Z",
+      "risk_flag": "Low"
+    }
+  ]
+}
+```
+
+### GET /risk-report
+
+```json
+[]
+```
+
+### GET /validation-log/{batch_id}
+
+```json
+{
+  "batch_id": "3d0695ad-0dc3-4772-aba9-68e34a5163b6",
+  "errors": []
+}
+```
+
+## Current test coverage and assessment alignment
+
+The tests included in this repository focus on key functional flows:
+
+- API availability and health check
+- file upload success with exact headers
+- invalid national ID validation and rejection
+- duplicate file detection
+- pending mapping workflow and batch processing
+- validation log retrieval
+- record retrieval with masked national ID values
+- risk report generation for flagged records
+
+A successful test run produces:
+
+```bash
+pytest -q
+```
+
+```text
+........
+8 passed
+```
+
+## Architecture and project structure
+
+- `app/main.py` — FastAPI entry point and startup database seeding
+- `app/database.py` — SQLAlchemy session and engine configuration
+- `app/models.py` — ORM models for MFI clients, batches, loan records, validation errors, and changelog
+- `app/services/` — business logic for ingestion, mapping, validation, processing, and reporting
+- `app/routes/` — HTTP API endpoints
+- `app/schemas.py` — request and response payload models
+- `tests/` — automated tests
+- `docs/` — business analysis, process flow, and architecture documentation
+
+
+```
+
+## Notes
+
+- A default MFI client (`mfi_1`) is seeded on startup.
+- National IDs are stored encrypted and masked in responses.
+- Duplicate uploads are detected using file hashes.
+- The API supports mapping uploads to system fields and reusing saved mappings per MFI.
+
+In a complete implementation, the ideal onboarding and access flow would be:
+
+1. An ADFINANCE Account Manager creates the MFI client record in the system.
+2. The Account Manager issues a unique token or user credential for the MFI.
+3. The MFI user uses that token to upload loan files, view summaries, and fetch reports.
+4. Additional users (such as support engineers) receive their own role-based tokens.
+
+For this prototype, those user and token management flows are not defined or implemented. The current default API keys are a stand-in to demonstrate role-based endpoint behavior.
